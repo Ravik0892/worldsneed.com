@@ -1230,6 +1230,12 @@ a {
   font-size: 12px;
   font-weight: 600;
   color: var(--text-main);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a.sd-url:hover {
+  color: var(--accent-cyan);
 }
 
 .sd-role {
