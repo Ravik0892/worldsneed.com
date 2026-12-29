@@ -8,12 +8,16 @@
   <meta name="description"
     content="WorldsNeed is an ambitious digital ecosystem building privacy-first developer tools, multi-language learning suites, interactive experiences, and everyday solutions. Free forever.">
   <meta name="keywords"
-    content="WorldsNeed, OmniTool Hub, WordsNeed Dictionary, Cyber Bird, free developer tools, privacy tools, digital ecosystem, offline first">
+    content="WorldsNeed, OmniTool Hub, WordsNeed Dictionary, WorldsNeed Blog, WorldsNeed Shop, Origin Studio, Cyber Bird, free developer tools, privacy tools, digital ecosystem, offline first">
   <meta name="author" content="WorldsNeed">
   <meta name="theme-color" content="#070c18">
 
   <link rel="canonical" href="https://worldsneed.com/">
-  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
 
   <!-- Google Search Console Verification -->
   <meta name="google-site-verification" content="4bEsJjJQ8GSVSuFFDlyRgme443SglAPR_HW1D3oderU">
@@ -26,25 +30,30 @@
     gtag('js', new Date());
 
     if (window.location.protocol.startsWith('http') && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
-      gtag('config', 'G-7FG02T8BFR', {
-        anonymize_ip: true
-      });
+      gtag('config', 'G-7FG02T8BFR');
     }
   </script>
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="WorldsNeed">
   <meta property="og:url" content="https://worldsneed.com/">
   <meta property="og:title" content="WorldsNeed — For a World That Needs Everything">
   <meta property="og:description"
-    content="A unified digital ecosystem building privacy-first developer tools, vocabulary exploration, and creative digital solutions.">
+    content="A unified digital ecosystem building privacy-first developer tools, vocabulary exploration, knowledge guides, digital templates, and creative solutions.">
   <meta property="og:image" content="https://worldsneed.com/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="WorldsNeed Ecosystem — For a world that needs everything">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://worldsneed.com/">
   <meta name="twitter:title" content="WorldsNeed — For a World That Needs Everything">
   <meta name="twitter:description"
-    content="Explore our live and upcoming projects: OmniTool Hub, WordsNeed Dictionary, and future creative platforms.">
+    content="Explore our live ecosystem: OmniTool Hub (49 suites, 85+ tools), WordsNeed Dictionary, WorldsNeed Blog, Digital Shop, and Origin Studio.">
+  <meta name="twitter:image" content="https://worldsneed.com/og-image.png">
+  <meta name="twitter:image:alt" content="WorldsNeed Ecosystem Preview">
 
   <!-- Google Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -53,30 +62,76 @@
     href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
     rel="stylesheet">
 
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=20261229">
 
   <!-- JSON-LD Structured Data for Search Engines -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "WorldsNeed",
-    "url": "https://worldsneed.com",
-    "logo": "https://worldsneed.com/favicon.ico",
-    "description": "A digital product ecosystem crafting privacy-first developer utilities, learning hubs, and creative applications.",
-    "sameAs": [
-      "https://github.com/Ravik0892/Tools",
-      "https://blog.worldsneed.com",
-      "https://shop.worldsneed.com",
-      "https://omnitool.worldsneed.com",
-      "https://words.worldsneed.com",
-      "https://origin-studio-eight.vercel.app"
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://worldsneed.com/#organization",
+        "name": "WorldsNeed",
+        "url": "https://worldsneed.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://worldsneed.com/icon-512.png",
+          "width": 512,
+          "height": 512
+        },
+        "description": "A digital product ecosystem crafting privacy-first developer utilities, learning hubs, knowledge guides, digital templates, and creative applications.",
+        "sameAs": [
+          "https://github.com/Ravik0892/Tools",
+          "https://worldsneed.itch.io/cyber-bird-neon-flight"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://worldsneed.com/#website",
+        "name": "WorldsNeed",
+        "url": "https://worldsneed.com/",
+        "publisher": {
+          "@id": "https://worldsneed.com/#organization"
+        },
+        "hasPart": [
+          {
+            "@type": "WebApplication",
+            "name": "OmniTool Hub",
+            "url": "https://omnitool.worldsneed.com/",
+            "applicationCategory": "DeveloperApplication"
+          },
+          {
+            "@type": "WebApplication",
+            "name": "WordsNeed Dictionary",
+            "url": "https://words.worldsneed.com/",
+            "applicationCategory": "EducationalApplication"
+          },
+          {
+            "@type": "Blog",
+            "name": "WorldsNeed Blog",
+            "url": "https://blog.worldsneed.com/"
+          },
+          {
+            "@type": "Store",
+            "name": "WorldsNeed Digital Shop",
+            "url": "https://shop.worldsneed.com/"
+          },
+          {
+            "@type": "WebApplication",
+            "name": "Origin Math Studio",
+            "url": "https://origin-studio-eight.vercel.app/",
+            "applicationCategory": "EducationalApplication"
+          }
+        ]
+      }
     ]
   }
   </script>
 </head>
 
 <body>
+  <a class="skip-link" href="#top">Skip to main content</a>
   <!-- Ambient background glow elements -->
   <div class="ambient-glow ambient-cyan" aria-hidden="true"></div>
   <div class="ambient-glow ambient-violet" aria-hidden="true"></div>
@@ -86,7 +141,7 @@
   <!-- Navigation Bar -->
   <header class="site-header" id="header">
     <div class="header-inner">
-      <a class="brand" href="#top" aria-label="WorldsNeed Homepage">
+      <a class="brand" href="#top" aria-label="WorldsNeed ECOSYSTEM — Home">
         <div class="brand-glyph" aria-hidden="true">
           <span class="glyph-dot dot-1"></span>
           <span class="glyph-dot dot-2"></span>
@@ -157,8 +212,8 @@
 
           <div class="hero-metrics-strip">
             <div class="metric-item">
-              <span class="metric-val">50+</span>
-              <span class="metric-lbl">In-Browser Tools</span>
+              <span class="metric-val">85+</span>
+              <span class="metric-lbl">Client-Side Tools</span>
             </div>
             <div class="metric-sep"></div>
             <div class="metric-item">
@@ -231,10 +286,10 @@
             <div class="kicker-tag">01 / DISCOVER PRODUCTS</div>
             <h2 class="section-title">Built with purpose.<br><span class="muted-text">Ready for your everyday needs.</span></h2>
           </div>
-          <div class="filter-tab-bar" role="tablist">
-            <button class="filter-tab active" data-filter="all" role="tab" aria-selected="true">All Products</button>
-            <button class="filter-tab" data-filter="live" role="tab" aria-selected="false">Active Now</button>
-            <button class="filter-tab" data-filter="upcoming" role="tab" aria-selected="false">Future Pipeline</button>
+          <div class="filter-tab-bar" role="group" aria-label="Filter products by release status">
+            <button type="button" class="filter-tab active" data-filter="all" aria-pressed="true">All Products</button>
+            <button type="button" class="filter-tab" data-filter="live" aria-pressed="false">Active Now</button>
+            <button type="button" class="filter-tab" data-filter="upcoming" aria-pressed="false">Future Pipeline</button>
           </div>
         </div>
 
@@ -272,11 +327,11 @@
               </div>
               <h3 class="card-title">OmniTool Hub</h3>
               <p class="card-desc">
-                An all-in-one developer and utility suite featuring 50+ modular tools running 100% client-side. Zero cloud uploads, zero latency, offline PWA support, and military-grade privacy.
+                An all-in-one developer and utility suite featuring 49 powerhouse suites (85+ modular tools) running 100% client-side. Zero cloud uploads, zero latency, offline PWA support, and military-grade privacy.
               </p>
 
               <div class="card-specs">
-                <span class="spec-tag">50+ Modular Tools</span>
+                <span class="spec-tag">49 Suites • 85+ Tools</span>
                 <span class="spec-tag">Wasm & Web Crypto</span>
                 <span class="spec-tag">Offline PWA</span>
                 <span class="spec-tag">Zero Ads Distraction</span>
@@ -605,7 +660,7 @@
             </div>
           </article>
 
-          <!-- Project 05: AI Social Media Studio -->
+          <!-- Project 08: AI Social Media Studio -->
           <article class="project-card upcoming-card" data-category="upcoming">
             <div class="card-glow-layer"></div>
             <div class="card-topline">
@@ -649,7 +704,7 @@
             </div>
           </article>
 
-          <!-- Project 06: Open Developer & Creator Kit -->
+          <!-- Project 09: Open Developer & Creator Kit -->
           <article class="project-card upcoming-card" data-category="upcoming">
             <div class="card-glow-layer"></div>
             <div class="card-topline">
@@ -701,7 +756,7 @@
               <div class="kicker-tag">02 / UNIFIED TOPOLOGY</div>
               <h2 class="eco-title">One Mother Brand.<br><span class="gradient-headline">Specialized Subdomains.</span></h2>
               <p class="eco-desc">
-                Instead of a cluttered all-in-one portal, WorldsNeed organizes every product under its own dedicated, blazing-fast subdomain. Clean URLs, isolated performance, and a unified brand identity.
+                Instead of a cluttered all-in-one portal, WorldsNeed organizes every core product under its own dedicated, blazing-fast subdomain or specialized app—keeping clean URLs, isolated performance, and a unified brand identity.
               </p>
 
               <div class="subdomain-list">
@@ -723,7 +778,7 @@
                 <div class="subdomain-row">
                   <span class="sd-badge cyan-badge">UTILITY SUITE</span>
                   <a class="sd-url" href="https://omnitool.worldsneed.com" target="_blank" rel="noopener">omnitool.worldsneed.com</a>
-                  <span class="sd-role">50+ Client-Side Developer Tools</span>
+                  <span class="sd-role">49 Suites • 85+ Client-Side Tools</span>
                 </div>
                 <div class="subdomain-row">
                   <span class="sd-badge purple-badge">VOCABULARY</span>
@@ -816,7 +871,7 @@
             <div class="timeline-marker">✓</div>
             <div class="timeline-content">
               <span class="timeline-date">PHASE 1 • COMPLETED</span>
-              <h4 class="timeline-title">Core Foundation & Flagship Products</h4>
+              <h3 class="timeline-title">Core Foundation &amp; Flagship Products</h3>
               <p>Launched OmniTool Hub with 49 powerhouse suites &amp; 85+ client-side tools, deployed WordsNeed Dictionary on Next.js, and published Cyber Bird arcade game.</p>
             </div>
           </div>
@@ -825,8 +880,8 @@
             <div class="timeline-marker">●</div>
             <div class="timeline-content">
               <span class="timeline-date">PHASE 2 • IN MOTION (CURRENT)</span>
-              <h4 class="timeline-title">Subdomain Unification & Edge Deployment</h4>
-              <p>Consolidating all projects under <code>worldsneed.com</code>, implementing clean SPA routing, SEO rich snippets, and Cloudflare Pages edge acceleration.</p>
+              <h3 class="timeline-title">Subdomain Unification &amp; Edge Deployment</h3>
+              <p>Consolidating all projects under <code>worldsneed.com</code>, implementing clean routing, SEO rich snippets, and Cloudflare Pages edge acceleration.</p>
             </div>
           </div>
 
@@ -834,7 +889,7 @@
             <div class="timeline-marker">○</div>
             <div class="timeline-content">
               <span class="timeline-date">PHASE 3 • UPCOMING</span>
-              <h4 class="timeline-title">Interactive Education & Learning Hub</h4>
+              <h3 class="timeline-title">Interactive Education &amp; Learning Hub</h3>
               <p>Rolling out <code>learn.worldsneed.com</code> with comprehensive chapter notes, visual concept explainers, and self-paced quizzes.</p>
             </div>
           </div>
@@ -843,7 +898,7 @@
             <div class="timeline-marker">○</div>
             <div class="timeline-content">
               <span class="timeline-date">PHASE 4 • FUTURE VISION</span>
-              <h4 class="timeline-title">AI Automation Studio & Open Source Core</h4>
+              <h3 class="timeline-title">AI Automation Studio &amp; Open Source Core</h3>
               <p>Publishing browser micro-libraries and creator workflow assistants for developers worldwide.</p>
             </div>
           </div>
@@ -944,7 +999,7 @@
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=20261229"></script>
 </body>
 
 </html>

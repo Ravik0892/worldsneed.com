@@ -1,9 +1,11 @@
 /**
  * WorldsNeed — Official Landing Page JavaScript
- * Interactive Navigation, Canvas Constellation Background, Filtering & 3D Card Spotlight
+ * Interactive Navigation, Canvas Constellation Background, Filtering, Spotlight & Analytics
  */
 
 document.addEventListener("DOMContentLoaded", () => {
+  const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+
   // 1. Mobile Menu Drawer Navigation
   const toggleBtn = document.getElementById("mobile-toggle");
   const navMenu = document.getElementById("nav-menu");
@@ -14,142 +16,195 @@ document.addEventListener("DOMContentLoaded", () => {
       toggleBtn.setAttribute("aria-expanded", String(isOpen));
     });
 
-    // Close menu when clicking any nav item
-    navMenu.querySelectorAll("a").forEach(link => {
+    navMenu.querySelectorAll("a").forEach((link) => {
       link.addEventListener("click", () => {
         navMenu.classList.remove("open");
         toggleBtn.setAttribute("aria-expanded", "false");
       });
     });
 
-    // Close on Escape key
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && navMenu.classList.contains("open")) {
         navMenu.classList.remove("open");
         toggleBtn.setAttribute("aria-expanded", "false");
+        toggleBtn.focus();
       }
     });
   }
 
   // 2. Sticky Header Backdrop on Scroll
   const header = document.getElementById("header");
-  window.addEventListener("scroll", () => {
+  const updateHeader = () => {
     if (window.scrollY > 30) {
       header?.classList.add("scrolled");
     } else {
       header?.classList.remove("scrolled");
     }
-  }, { passive: true });
+  };
+  updateHeader();
+  window.addEventListener("scroll", updateHeader, { passive: true });
 
-  // 3. Dynamic Project Category Filtering
+  // 3. Dynamic Project Category Filtering (without clobbering CSS :hover transforms)
   const filterTabs = document.querySelectorAll(".filter-tab");
   const projectCards = document.querySelectorAll(".project-card");
+  let filterTimerIds = [];
 
-  filterTabs.forEach(tab => {
+  filterTabs.forEach((tab) => {
     tab.addEventListener("click", () => {
-      filterTabs.forEach(t => {
+      filterTabs.forEach((t) => {
         t.classList.remove("active");
-        t.setAttribute("aria-selected", "false");
+        t.setAttribute("aria-pressed", "false");
       });
       tab.classList.add("active");
-      tab.setAttribute("aria-selected", "true");
+      tab.setAttribute("aria-pressed", "true");
 
       const filterValue = tab.getAttribute("data-filter");
+      filterTimerIds.forEach((id) => clearTimeout(id));
+      filterTimerIds = [];
 
-      projectCards.forEach(card => {
+      projectCards.forEach((card) => {
         const category = card.getAttribute("data-category");
+        const matches = filterValue === "all" || category === filterValue;
 
-        if (filterValue === "all" || category === filterValue) {
-          card.style.display = "flex";
-          setTimeout(() => {
-            card.style.opacity = "1";
-            card.style.transform = "translateY(0)";
-          }, 10);
+        if (matches) {
+          card.classList.remove("is-hidden");
+          if (reducedMotionQuery.matches) {
+            card.classList.remove("is-filtering-out");
+          } else {
+            card.classList.add("is-filtering-out");
+            requestAnimationFrame(() => {
+              requestAnimationFrame(() => {
+                card.classList.remove("is-filtering-out");
+              });
+            });
+          }
+        } else if (reducedMotionQuery.matches) {
+          card.classList.add("is-hidden");
         } else {
-          card.style.opacity = "0";
-          card.style.transform = "translateY(12px)";
-          setTimeout(() => {
-            card.style.display = "none";
-          }, 240);
+          card.classList.add("is-filtering-out");
+          const timerId = setTimeout(() => {
+            if (card.classList.contains("is-filtering-out")) {
+              card.classList.add("is-hidden");
+            }
+          }, 220);
+          filterTimerIds.push(timerId);
         }
       });
+
+      if (typeof window.gtag === "function") {
+        window.gtag("event", "filter_projects", {
+          filter_category: filterValue || "all"
+        });
+      }
     });
   });
 
-  // 4. Mouse Interactive Spotlight & Tilt on Project Cards
-  const cards = document.querySelectorAll(".project-card");
-  cards.forEach(card => {
+  // 4. Mouse Interactive Spotlight on Project Cards
+  projectCards.forEach((card) => {
+    const glow = card.querySelector(".card-glow-layer");
+    if (!glow) return;
+
     card.addEventListener("mousemove", (e) => {
       const rect = card.getBoundingClientRect();
       const x = e.clientX - rect.left;
       const y = e.clientY - rect.top;
-
-      const glow = card.querySelector(".card-glow-layer");
-      if (glow) {
-        glow.style.background = `radial-gradient(circle 220px at ${x}px ${y}px, rgba(0, 242, 254, 0.12), transparent 80%)`;
-      }
+      glow.style.background = `radial-gradient(circle 220px at ${x}px ${y}px, rgba(0, 242, 254, 0.12), transparent 80%)`;
     });
 
     card.addEventListener("mouseleave", () => {
-      const glow = card.querySelector(".card-glow-layer");
-      if (glow) {
-        glow.style.background = "none";
-      }
+      glow.style.background = "none";
     });
   });
 
-  // 5. Hero Satellite Node Gentle 3D Mouse Parallax
+  // 5. Hero Satellite Node Gentle Parallax via CSS Variables (preserves :hover transform)
+  const heroSection = document.querySelector(".hero-section");
   const heroVisual = document.querySelector(".hero-visual");
   const nodes = document.querySelectorAll(".satellite-node");
 
   if (heroVisual && nodes.length > 0) {
     heroVisual.addEventListener("mousemove", (e) => {
+      if (reducedMotionQuery.matches) return;
       const rect = heroVisual.getBoundingClientRect();
       const centerX = rect.left + rect.width / 2;
       const centerY = rect.top + rect.height / 2;
-      const deltaX = (e.clientX - centerX) / 25;
-      const deltaY = (e.clientY - centerY) / 25;
+      const deltaX = (e.clientX - centerX) / 28;
+      const deltaY = (e.clientY - centerY) / 28;
 
       nodes.forEach((node, i) => {
-        const factor = (i + 1) * 0.4;
-        node.style.transform = `translate(${deltaX * factor}px, ${deltaY * factor}px)`;
+        const factor = (i + 1) * 0.35;
+        node.style.setProperty("--px", `${(deltaX * factor).toFixed(1)}px`);
+        node.style.setProperty("--py", `${(deltaY * factor).toFixed(1)}px`);
       });
     });
 
     heroVisual.addEventListener("mouseleave", () => {
-      nodes.forEach(node => {
-        node.style.transform = "translate(0, 0)";
+      nodes.forEach((node) => {
+        node.style.removeProperty("--px");
+        node.style.removeProperty("--py");
       });
     });
   }
 
-  // 6. Interactive Constellation Canvas Ambient Effect
-  const canvas = document.getElementById("ambient-canvas");
-  if (canvas) {
-    const ctx = canvas.getContext("2d");
-    let width = (canvas.width = window.innerWidth);
-    let height = (canvas.height = window.innerHeight);
+  // Pause hero orbital/pulse animations when scrolled off-screen
+  if (heroSection && "IntersectionObserver" in window) {
+    const heroObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          heroSection.classList.toggle("is-offscreen", !entry.isIntersecting);
+        });
+      },
+      { threshold: 0.05 }
+    );
+    heroObserver.observe(heroSection);
+  }
 
-    window.addEventListener("resize", () => {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
-    });
+  // 6. Interactive Constellation Canvas Ambient Effect (HiDPI + Reduced-Motion + Visibility Aware)
+  const canvas = document.getElementById("ambient-canvas");
+  if (canvas && !reducedMotionQuery.matches) {
+    const ctx = canvas.getContext("2d");
+    let width = window.innerWidth;
+    let height = window.innerHeight;
+    let rafId = null;
 
     const particles = [];
-    const count = Math.min(Math.floor((width * height) / 25000), 55);
+    const targetCount = Math.min(Math.floor((width * height) / 26000), 50);
 
-    for (let i = 0; i < count; i++) {
+    const resizeCanvas = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+      ctx?.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      particles.forEach((p) => {
+        if (p.x > width) p.x = Math.random() * width;
+        if (p.y > height) p.y = Math.random() * height;
+      });
+    };
+
+    resizeCanvas();
+    window.addEventListener("resize", resizeCanvas, { passive: true });
+
+    for (let i = 0; i < targetCount; i++) {
       particles.push({
         x: Math.random() * width,
         y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.35,
-        vy: (Math.random() - 0.5) * 0.35,
-        radius: Math.random() * 1.5 + 0.6,
-        alpha: Math.random() * 0.5 + 0.2
+        vx: (Math.random() - 0.5) * 0.32,
+        vy: (Math.random() - 0.5) * 0.32,
+        radius: Math.random() * 1.4 + 0.6,
+        alpha: Math.random() * 0.48 + 0.2
       });
     }
 
-    function animate() {
+    const animate = () => {
+      if (!ctx || document.hidden || reducedMotionQuery.matches) {
+        rafId = null;
+        return;
+      }
+
       ctx.clearRect(0, 0, width, height);
 
       for (let i = 0; i < particles.length; i++) {
@@ -167,7 +222,6 @@ document.addEventListener("DOMContentLoaded", () => {
         ctx.fillStyle = `rgba(140, 195, 255, ${p.alpha})`;
         ctx.fill();
 
-        // Connect nearby points
         for (let j = i + 1; j < particles.length; j++) {
           const p2 = particles[j];
           const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
@@ -182,15 +236,48 @@ document.addEventListener("DOMContentLoaded", () => {
         }
       }
 
-      requestAnimationFrame(animate);
-    }
+      rafId = requestAnimationFrame(animate);
+    };
 
-    animate();
+    const startOrStop = () => {
+      if (document.hidden || reducedMotionQuery.matches) {
+        if (rafId !== null) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+        ctx?.clearRect(0, 0, width, height);
+      } else if (rafId === null) {
+        rafId = requestAnimationFrame(animate);
+      }
+    };
+
+    document.addEventListener("visibilitychange", startOrStop);
+    reducedMotionQuery.addEventListener("change", startOrStop);
+    startOrStop();
   }
 
-  // 7. Auto Current Year in Footer
+  // 7. Outbound Ecosystem Click Measurement (GA4)
+  document.querySelectorAll('a[href^="http"]').forEach((link) => {
+    link.addEventListener("click", () => {
+      if (typeof window.gtag !== "function") return;
+      try {
+        const target = new URL(link.href);
+        if (target.hostname !== window.location.hostname) {
+          window.gtag("event", "ecosystem_outbound_click", {
+            destination_host: target.hostname,
+            destination_url: link.href,
+            link_text: (link.textContent || "").trim().slice(0, 80)
+          });
+        }
+      } catch {
+        // Ignore malformed URLs
+      }
+    });
+  });
+
+  // 8. Auto Current Year in Footer
   const yearEl = document.getElementById("year");
   if (yearEl) {
-    yearEl.textContent = new Date().getFullYear();
+    yearEl.textContent = String(new Date().getFullYear());
   }
 });

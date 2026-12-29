@@ -1,0 +1,22 @@
+{
+  "name": "WorldsNeed — Digital Ecosystem",
+  "short_name": "WorldsNeed",
+  "description": "Privacy-first developer utilities, vocabulary explorer, knowledge guides, digital planners, and interactive tools.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#070c18",
+  "theme_color": "#070c18",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

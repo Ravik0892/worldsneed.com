@@ -7,7 +7,12 @@
   <meta name="robots" content="noindex, follow">
   <title>Page Not Found | WorldsNeed</title>
   <meta name="theme-color" content="#070c18">
-  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; }
     body {
@@ -17,60 +22,105 @@
       align-items: center;
       justify-content: center;
       padding: 24px;
-      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-      background: radial-gradient(circle at top, rgba(0, 242, 254, 0.12), transparent 55%), #070c18;
-      color: #f8fafc;
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 80% 10%, rgba(0, 242, 254, 0.14), transparent 48%),
+        radial-gradient(circle at 15% 85%, rgba(139, 92, 246, 0.14), transparent 50%),
+        #070c18;
+      color: #f3f6fc;
     }
     .card {
-      max-width: 560px;
+      max-width: 600px;
       width: 100%;
-      padding: 36px 28px;
-      border-radius: 18px;
-      background: rgba(15, 23, 42, 0.8);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 40px 32px;
+      border-radius: 20px;
+      background: rgba(15, 25, 45, 0.85);
+      border: 1px solid rgba(140, 185, 255, 0.18);
       text-align: center;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
     }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      color: #f3f6fc;
+      font-family: "Manrope", sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 20px;
+    }
+    .brand span { color: #00f2fe; }
     .code {
       display: inline-block;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       color: #00f2fe;
       background: rgba(0, 242, 254, 0.1);
       border: 1px solid rgba(0, 242, 254, 0.25);
       border-radius: 999px;
       padding: 5px 12px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
-    h1 { margin: 0 0 12px; font-size: 28px; line-height: 1.25; }
-    p { margin: 0 0 24px; color: #94a3b8; font-size: 15px; line-height: 1.6; }
-    .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
-    a {
+    h1 {
+      margin: 0 0 12px;
+      font-family: "Manrope", sans-serif;
+      font-size: clamp(26px, 4vw, 32px);
+      line-height: 1.2;
+    }
+    p {
+      margin: 0 0 26px;
+      color: #a3b4cf;
+      font-size: 15px;
+      line-height: 1.65;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+    .actions a {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       padding: 11px 18px;
       border-radius: 10px;
       text-decoration: none;
-      font-size: 14px;
-      font-weight: 600;
+      font-size: 13.5px;
+      font-weight: 700;
+      transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
     }
-    .primary { background: #00f2fe; color: #05060a; }
-    .secondary { background: rgba(255, 255, 255, 0.06); color: #e2e8f0; border: 1px solid rgba(255, 255, 255, 0.12); }
+    .actions a:hover { transform: translateY(-1px); }
+    a:focus-visible {
+      outline: 2px solid #00f2fe;
+      outline-offset: 3px;
+    }
+    .primary { background: linear-gradient(135deg, #00f2fe, #4facfe); color: #04101e; }
+    .secondary {
+      background: rgba(255, 255, 255, 0.05);
+      color: #f3f6fc;
+      border: 1px solid rgba(140, 185, 255, 0.2);
+    }
+    .secondary:hover { border-color: rgba(0, 242, 254, 0.45); }
   </style>
 </head>
 
 <body>
   <main class="card">
-    <div class="code">404 • Page Not Found</div>
+    <a class="brand" href="/">Worlds<span>Need</span></a>
+    <div><span class="code">404 • Page Not Found</span></div>
     <h1>We couldn't find that page</h1>
-    <p>The link may have moved or expired. Explore the WorldsNeed ecosystem or jump directly into our privacy-first tools and dictionary.</p>
+    <p>The link may have moved or expired. Return to the main WorldsNeed portal or jump directly into one of our active platforms.</p>
     <div class="actions">
       <a class="primary" href="/">WorldsNeed Home</a>
-      <a class="secondary" href="https://omnitool.worldsneed.com/">Open OmniTool Hub</a>
-      <a class="secondary" href="https://words.worldsneed.com/">Open WordsNeed</a>
+      <a class="secondary" href="https://omnitool.worldsneed.com/">OmniTool Hub</a>
+      <a class="secondary" href="https://words.worldsneed.com/">WordsNeed</a>
+      <a class="secondary" href="https://blog.worldsneed.com/">Blog</a>
+      <a class="secondary" href="https://shop.worldsneed.com/">Digital Shop</a>
     </div>
   </main>
 </body>
