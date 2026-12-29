@@ -55,5 +55,5 @@ No build tools or package managers are required.
 3. **Cyber Bird: Neon Flight**: `https://worldsneed.itch.io/cyber-bird-neon-flight`
 4. **WorldsNeed Blog**: `https://blog.worldsneed.com` (Guides, Ideas & Practical Solutions)
 5. **WorldsNeed Digital Shop**: `https://shop.worldsneed.com` (Templates, Planners & Finance Trackers)
-6. **Origin Math Studio**: `https://origin-studio-eight.vercel.app` (Visual Math & Pattern Teaching Studio)
+6. **Origin Math Studio**: `https://origin-studio.pages.dev` (Kid Practice Mode, Visual Math & Pattern Teaching Studio)
 7. **Future Roadmap**: `learn.worldsneed.com`, AI Content & Media Studio, and WorldsNeed Open Kits.
